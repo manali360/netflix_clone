@@ -489,6 +489,213 @@
     .get-started-btn{font-size:1.05rem;}
     .email-cta input[type="email"]{padding:14px 10px;font-size:0.9rem;}
   }
+
+  /* ============ INTERACTIVE STATES, MODALS & TOAST ============ */
+  .trending-card.hidden{display:none;}
+  .trending-card:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+  .trending-empty{
+    display:none;
+    padding:36px 20px;
+    text-align:center;
+    color:var(--gray-text);
+    background:#141414;
+    border:1px dashed #333;
+    border-radius:6px;
+    font-size:0.95rem;
+  }
+  .trending-empty.visible{display:block;}
+
+  .email-feedback{
+    font-size:0.88rem;
+    min-height:1.2em;
+    text-align:left;
+    color:#eb3942;
+  }
+  .email-feedback.success{color:#46d369;}
+  .email-cta input.invalid{border-color:#eb3942;}
+
+  .modal-backdrop{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.78);
+    backdrop-filter:blur(4px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:1000;
+  }
+  .modal-backdrop.open{display:flex;}
+
+  .modal-card{
+    background:#181818;
+    border:1px solid #333;
+    border-radius:8px;
+    width:100%;
+    max-width:440px;
+    padding:36px 32px;
+    position:relative;
+    box-shadow:0 24px 64px rgba(0,0,0,0.85);
+    animation:modalIn 0.2s ease-out;
+  }
+  .modal-card.detail-card{
+    max-width:620px;
+    padding:0;
+    overflow:hidden;
+  }
+  @keyframes modalIn{
+    from{opacity:0;transform:translateY(12px) scale(0.98);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+
+  .modal-close{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:rgba(20,20,20,0.85);
+    color:#fff;
+    font-size:1.3rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:5;
+  }
+  .modal-close:hover{background:#333;}
+
+  .signin-modal h3{
+    font-size:1.85rem;
+    font-weight:700;
+    margin-bottom:22px;
+  }
+  .signin-field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:14px;
+  }
+  .signin-field input{
+    padding:14px;
+    border-radius:4px;
+    border:1px solid #555;
+    background:#2b2b2b;
+    color:#fff;
+    font-size:0.95rem;
+  }
+  .signin-field input:focus{outline:2px solid #fff;border-color:transparent;}
+  .signin-error{
+    color:#e87c03;
+    font-size:0.85rem;
+    min-height:1.2em;
+    margin-bottom:10px;
+  }
+  .signin-submit{
+    width:100%;
+    background:var(--netflix-red);
+    color:#fff;
+    padding:13px;
+    border-radius:4px;
+    font-size:1rem;
+    font-weight:600;
+    margin-top:4px;
+  }
+  .signin-submit:hover{background:var(--netflix-red-dark);}
+  .signin-options{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:14px;
+    font-size:0.82rem;
+    color:var(--gray-text);
+  }
+  .signin-options label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+
+  .detail-hero{
+    height:240px;
+    position:relative;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:flex-end;
+    padding:24px 28px;
+  }
+  .detail-hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0.15) 0%, #181818 100%);
+  }
+  .detail-hero-title{
+    position:relative;
+    z-index:2;
+    font-size:2rem;
+    font-weight:800;
+  }
+  .detail-body{padding:8px 28px 28px;}
+  .detail-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    font-size:0.88rem;
+    color:var(--gray-text);
+    margin-bottom:14px;
+  }
+  .detail-match{color:#46d369;font-weight:700;}
+  .detail-rating{
+    border:1px solid #666;
+    padding:1px 6px;
+    border-radius:2px;
+    font-size:0.78rem;
+    color:#ddd;
+  }
+  .detail-desc{
+    font-size:0.98rem;
+    line-height:1.5;
+    color:#e5e5e5;
+    margin-bottom:20px;
+  }
+  .detail-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-play{
+    background:#fff;
+    color:#000;
+    padding:10px 22px;
+    border-radius:4px;
+    font-weight:700;
+    font-size:0.95rem;
+  }
+  .btn-play:hover{background:#e6e6e6;}
+  .btn-mylist{
+    background:rgba(109,109,110,0.45);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:4px;
+    font-weight:600;
+    font-size:0.95rem;
+    border:1px solid rgba(255,255,255,0.35);
+  }
+  .btn-mylist.saved{border-color:#46d369;color:#46d369;}
+
+  .toast{
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:#222;
+    color:#fff;
+    border:1px solid #444;
+    padding:12px 20px;
+    border-radius:6px;
+    font-size:0.9rem;
+    box-shadow:0 12px 30px rgba(0,0,0,0.6);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s ease, transform 0.2s ease;
+    z-index:1100;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
@@ -507,11 +714,12 @@
       <h2>Starts at ₹149. Cancel at any time.</h2>
       <p class="sub">Ready to watch? Enter your email to create or restart your membership.</p>
 
-      <form class="email-cta" onsubmit="return false;">
+      <form class="email-cta" novalidate>
         <div class="row">
           <input type="email" placeholder="Email address" required />
           <button class="get-started-btn" type="submit">Get Started &rsaquo;</button>
         </div>
+        <div class="email-feedback" aria-live="polite"></div>
       </form>
     </div>
   </header>
@@ -590,13 +798,18 @@
     <h2>Trending Now</h2>
 
     <div class="trending-tabs">
-      <button class="active">All</button>
-      <button>TV Shows</button>
-      <button>Movies</button>
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="series">TV Shows</button>
+      <button data-filter="movie">Movies</button>
+      <button data-filter="mylist">My List (<span id="myListCount">0</span>)</button>
+    </div>
+
+    <div class="trending-empty" id="myListEmpty">
+      Your list is empty. Click any title above and press <strong>+ My List</strong> to save it here.
     </div>
 
     <div class="trending-grid">
-      <div class="trending-card poster-1">
+      <div class="trending-card poster-1" data-type="series" data-title="Midnight Protocol" data-meta="Sci-Fi Thriller · S2" data-year="2026" data-rating="U/A 16+" data-match="98% Match" data-desc="A rogue cybersecurity analyst uncovers an encrypted satellite network that predicts global blackouts before they happen.">
         <span class="top-num">1</span>
         <span class="badge series">Series</span>
         <div class="info-overlay">
@@ -607,7 +820,7 @@
         </div>
       </div>
 
-      <div class="trending-card poster-2">
+      <div class="trending-card poster-2" data-type="movie" data-title="Northbound" data-meta="Drama · 2h 8m" data-year="2025" data-rating="U/A 13+" data-match="95% Match" data-desc="Two estranged siblings take a winter train journey across the northern frontier to settle their late father's final wish.">
         <span class="top-num">2</span>
         <span class="badge movie">Movie</span>
         <div class="info-overlay">
@@ -618,7 +831,7 @@
         </div>
       </div>
 
-      <div class="trending-card poster-3">
+      <div class="trending-card poster-3" data-type="series" data-title="The Ashwood Files" data-meta="Mystery · S1" data-year="2026" data-rating="U/A 16+" data-match="96% Match" data-desc="When a coastal town's archive catches fire, a rookie archivist pieces together a 30-year-old disappearance from surviving tapes.">
         <span class="top-num">3</span>
         <span class="badge series">Series</span>
         <div class="info-overlay">
@@ -629,7 +842,7 @@
         </div>
       </div>
 
-      <div class="trending-card poster-4">
+      <div class="trending-card poster-4" data-type="movie" data-title="Last Light" data-meta="Action · 1h 54m" data-year="2025" data-rating="A" data-match="92% Match" data-desc="With communications severed at an offshore rig, an emergency pilot has until sundown to evacuate the crew ahead of a superstorm.">
         <span class="top-num">4</span>
         <span class="badge movie">Movie</span>
         <div class="info-overlay">
@@ -640,18 +853,18 @@
         </div>
       </div>
 
-      <div class="trending-card poster-5">
+      <div class="trending-card poster-5" data-type="series" data-title="Curry &amp; Chaos" data-meta="Comedy · S3" data-year="2026" data-rating="U/A 13+" data-match="97% Match" data-desc="Three cousins inherit a bustling Mumbai tiffin kitchen and must keep it afloat while dodging a Michelin inspector and nosy neighbors.">
         <span class="top-num">5</span>
         <span class="badge series">Series</span>
         <div class="info-overlay">
           <div class="title-block">
-            <div class="title">Curry & Chaos</div>
+            <div class="title">Curry &amp; Chaos</div>
             <div class="meta">Comedy · S3</div>
           </div>
         </div>
       </div>
 
-      <div class="trending-card poster-6">
+      <div class="trending-card poster-6" data-type="movie" data-title="Glass Horizon" data-meta="Sci-Fi · 2h 2m" data-year="2025" data-rating="U/A 13+" data-match="94% Match" data-desc="An orbital architect discovers a hidden habitat blueprint inside the station's core that challenges everything humanity knows about Earth.">
         <span class="top-num">6</span>
         <span class="badge movie">Movie</span>
         <div class="info-overlay">
@@ -662,7 +875,7 @@
         </div>
       </div>
 
-      <div class="trending-card poster-7">
+      <div class="trending-card poster-7" data-type="series" data-title="Red Court" data-meta="Crime Drama · S1" data-year="2026" data-rating="A" data-match="93% Match" data-desc="Inside a high-stakes appellate chamber, a defense attorney and a former judge collide over a case that could upend the city's power grid.">
         <span class="top-num">7</span>
         <span class="badge series">Series</span>
         <div class="info-overlay">
@@ -673,7 +886,7 @@
         </div>
       </div>
 
-      <div class="trending-card poster-8">
+      <div class="trending-card poster-8" data-type="movie" data-title="Paper Kites" data-meta="Family · 1h 42m" data-year="2024" data-rating="U" data-match="99% Match" data-desc="A young rooftop kite-maker enters her town's annual festival, forging an unlikely friendship with a retired aerospace engineer.">
         <span class="top-num">8</span>
         <span class="badge movie">Movie</span>
         <div class="info-overlay">
@@ -738,11 +951,12 @@
   <!-- ================= EMAIL FOOTER CTA ================= -->
   <section class="email-footer-cta">
     <p>Ready to watch? Enter your email to create or restart your membership.</p>
-    <form class="email-cta" onsubmit="return false;">
+    <form class="email-cta" novalidate>
       <div class="row">
         <input type="email" placeholder="Email address" required />
         <button class="get-started-btn" type="submit">Get Started &rsaquo;</button>
       </div>
+      <div class="email-feedback" aria-live="polite"></div>
     </form>
   </section>
 
@@ -776,5 +990,295 @@
     <p class="jurisdiction">Netflix India</p>
   </footer>
 
+  <!-- ================= SIGN IN MODAL ================= -->
+  <div class="modal-backdrop" id="signinModal" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+    <div class="modal-card signin-modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="signinTitle">Sign In</h3>
+      <form id="signinForm" novalidate>
+        <div class="signin-field">
+          <input type="email" id="signinEmail" placeholder="Email or mobile number" required />
+        </div>
+        <div class="signin-field">
+          <input type="password" id="signinPassword" placeholder="Password (min 4 characters)" required />
+        </div>
+        <div class="signin-error" id="signinError"></div>
+        <button class="signin-submit" type="submit">Sign In</button>
+        <div class="signin-options">
+          <label><input type="checkbox" checked /> Remember me</label>
+          <a href="#" id="needHelpLink">Need help?</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card detail-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+      <div class="detail-hero" id="detailHero">
+        <h3 class="detail-hero-title" id="detailTitle"></h3>
+      </div>
+      <div class="detail-body">
+        <div class="detail-meta">
+          <span class="detail-match" id="detailMatch"></span>
+          <span id="detailYear"></span>
+          <span class="detail-rating" id="detailRating"></span>
+          <span id="detailMeta"></span>
+        </div>
+        <p class="detail-desc" id="detailDesc"></p>
+        <div class="detail-actions">
+          <button class="btn-play" type="button" id="detailPlayBtn">&#9654; Play Preview</button>
+          <button class="btn-mylist" type="button" id="detailListBtn">+ My List</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // ---- Modal helpers ----
+      const signinModal = document.getElementById('signinModal');
+      const detailModal = document.getElementById('detailModal');
+
+      function openModal(modal) {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove('open');
+        if (!document.querySelector('.modal-backdrop.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop || e.target.hasAttribute('data-close-modal')) {
+            closeModal(backdrop);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(closeModal);
+        }
+      });
+
+      // ---- Sign In flow ----
+      const signinBtn = document.querySelector('.signin-btn');
+      const signinForm = document.getElementById('signinForm');
+      const signinEmail = document.getElementById('signinEmail');
+      const signinPassword = document.getElementById('signinPassword');
+      const signinError = document.getElementById('signinError');
+      let signedInUser = null;
+
+      signinBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (signedInUser) {
+          signedInUser = null;
+          signinBtn.textContent = 'Sign In';
+          showToast('Signed out');
+          return;
+        }
+        signinError.textContent = '';
+        openModal(signinModal);
+        signinEmail.focus();
+      });
+
+      signinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = signinEmail.value.trim();
+        const pass = signinPassword.value;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          signinError.textContent = 'Please enter a valid email address.';
+          signinEmail.focus();
+          return;
+        }
+        if (pass.length < 4) {
+          signinError.textContent = 'Your password must contain at least 4 characters.';
+          signinPassword.focus();
+          return;
+        }
+        signedInUser = email.split('@')[0];
+        signinBtn.textContent = `${signedInUser} · Sign Out`;
+        signinForm.reset();
+        signinError.textContent = '';
+        closeModal(signinModal);
+        showToast(`Welcome back, ${signedInUser}!`);
+      });
+
+      document.getElementById('needHelpLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Demo mode: enter any valid email and 4+ char password.');
+      });
+
+      // ---- Get Started email validation ----
+      document.querySelectorAll('.email-cta').forEach((form) => {
+        const input = form.querySelector('input[type="email"]');
+        const feedback = form.querySelector('.email-feedback');
+
+        input.addEventListener('input', () => {
+          input.classList.remove('invalid');
+          feedback.textContent = '';
+          feedback.classList.remove('success');
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = input.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            input.classList.add('invalid');
+            feedback.classList.remove('success');
+            feedback.textContent = 'Please enter a valid email address.';
+            input.focus();
+            return;
+          }
+          feedback.classList.add('success');
+          feedback.textContent = `Membership setup ready for ${email}.`;
+          signinEmail.value = email;
+          openModal(signinModal);
+          signinPassword.focus();
+        });
+      });
+
+      // ---- Trending filter tabs & My List state ----
+      const myList = new Set(JSON.parse(localStorage.getItem('netflix_mylist') || '[]'));
+      const filterButtons = document.querySelectorAll('.trending-tabs button');
+      const trendingCards = document.querySelectorAll('.trending-card');
+      const myListCountEl = document.getElementById('myListCount');
+      const myListEmptyEl = document.getElementById('myListEmpty');
+      let currentFilter = 'all';
+
+      function applyFilter() {
+        let visibleCount = 0;
+        trendingCards.forEach((card) => {
+          const matches =
+            currentFilter === 'all' ||
+            (currentFilter === 'mylist' ? myList.has(card.dataset.title) : card.dataset.type === currentFilter);
+          card.classList.toggle('hidden', !matches);
+          if (matches) visibleCount += 1;
+        });
+        myListCountEl.textContent = myList.size;
+        myListEmptyEl.classList.toggle('visible', currentFilter === 'mylist' && visibleCount === 0);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      // ---- Trending card detail modal & My List ----
+      const detailHero = document.getElementById('detailHero');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailMatch = document.getElementById('detailMatch');
+      const detailYear = document.getElementById('detailYear');
+      const detailRating = document.getElementById('detailRating');
+      const detailMeta = document.getElementById('detailMeta');
+      const detailDesc = document.getElementById('detailDesc');
+      const detailPlayBtn = document.getElementById('detailPlayBtn');
+      const detailListBtn = document.getElementById('detailListBtn');
+      let activeTitle = '';
+
+      function syncListButton() {
+        const saved = myList.has(activeTitle);
+        detailListBtn.classList.toggle('saved', saved);
+        detailListBtn.textContent = saved ? '✓ In My List' : '+ My List';
+      }
+
+      function openCardDetail(card) {
+        activeTitle = card.dataset.title;
+        const bg = getComputedStyle(card).backgroundImage;
+        detailHero.style.backgroundImage = bg;
+        detailTitle.textContent = activeTitle;
+        detailMatch.textContent = card.dataset.match;
+        detailYear.textContent = card.dataset.year;
+        detailRating.textContent = card.dataset.rating;
+        detailMeta.textContent = card.dataset.meta;
+        detailDesc.textContent = card.dataset.desc;
+        syncListButton();
+        openModal(detailModal);
+      }
+
+      trendingCards.forEach((card) => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.addEventListener('click', () => openCardDetail(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCardDetail(card);
+          }
+        });
+      });
+
+      detailPlayBtn.addEventListener('click', () => {
+        showToast(`Playing preview for "${activeTitle}"...`);
+      });
+
+      detailListBtn.addEventListener('click', () => {
+        if (myList.has(activeTitle)) {
+          myList.delete(activeTitle);
+          showToast(`Removed "${activeTitle}" from My List`);
+        } else {
+          myList.add(activeTitle);
+          showToast(`Added "${activeTitle}" to My List`);
+        }
+        localStorage.setItem('netflix_mylist', JSON.stringify([...myList]));
+        syncListButton();
+        applyFilter();
+      });
+
+      applyFilter();
+
+      // ---- Language selector ----
+      const langSelect = document.querySelector('.lang-select');
+      const translations = {
+        en: {
+          h1: 'Unlimited movies, TV shows, and more',
+          h2: 'Starts at ₹149. Cancel at any time.',
+          sub: 'Ready to watch? Enter your email to create or restart your membership.',
+          trending: 'Trending Now',
+          faq: 'Frequently Asked Questions'
+        },
+        hi: {
+          h1: 'अनलिमिटेड फ़िल्में, टीवी शो और बहुत कुछ',
+          h2: '₹149 से शुरू. कभी भी कैंसल करें.',
+          sub: 'देखने के लिए तैयार हैं? अपनी मेंबरशिप बनाने या रीस्टार्ट करने के लिए ईमेल डालें.',
+          trending: 'अभी ट्रेंडिंग',
+          faq: 'अक्सर पूछे जाने वाले सवाल'
+        }
+      };
+
+      langSelect.addEventListener('change', () => {
+        const lang = langSelect.value.includes('हिन्दी') ? 'hi' : 'en';
+        const t = translations[lang];
+        document.querySelector('.hero-content h1').textContent = t.h1;
+        document.querySelector('.hero-content h2').textContent = t.h2;
+        document.querySelector('.hero-content p.sub').textContent = t.sub;
+        document.querySelector('.trending h2').textContent = t.trending;
+        document.querySelector('.faq-section h2').textContent = t.faq;
+        showToast(lang === 'hi' ? 'भाषा हिन्दी में बदली गई' : 'Language switched to English');
+      });
+    })();
+  </script>
 </body>
 </html>
